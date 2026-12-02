@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>T&amp;O Gartic Phone Gallery</title>
+<meta name="description" content="Every chain from the T&amp;O end-of-year Gartic Phone game.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap">
+<style>
+/* Layout: sketchbook paper; chains as cards in a grid, a full-screen step-through viewer for presenting, highlights tab */
+:root{
+  --paper:#EAF0EB; --card:#FFFFFF; --ink:#17302A; --muted:#5A6F66; --line:#C8D6CD;
+  --berry:#B8213F; --berry-soft:#F6DDE2; --gold:#C98A0B; --grid:rgba(23,48,42,.06);
+  --font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Figtree",ui-sans-serif,system-ui,sans-serif;
+  --font-hand:"Kalam","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1916; --card:#16241F; --ink:#E4EEE8; --muted:#94A99F; --line:#2A3C35;
+  --berry:#FF6680; --berry-soft:#3A1A22; --gold:#F0B93A; --grid:rgba(228,238,232,.04); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1916; --card:#16241F; --ink:#E4EEE8; --muted:#94A99F; --line:#2A3C35;
+  --berry:#FF6680; --berry-soft:#3A1A22; --gold:#F0B93A; --grid:rgba(228,238,232,.04); color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--font-body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--berry)}
+h2{font-size:1.5rem;font-weight:800}
+h3{font-size:1.15rem;font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+header.top{display:grid;gap:14px;margin-bottom:22px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink)}
+.cord{height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M0 7c4 0 4-6 8-6s3 12 7 12 3-6 7-6' fill='none' stroke='%23B8213F' stroke-width='2'/%3E%3C/svg%3E") repeat-x;opacity:.7}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-weight:700;text-decoration:none;color:var(--ink)}
+.tab[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+select{font:inherit;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+label.ctl{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{display:grid;grid-template-rows:auto 1fr;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.card.dim{opacity:.35}
+.thumb{aspect-ratio:718/409;width:100%;max-width:100%;background:#fff;display:block;object-fit:contain;border-bottom:1.5px solid var(--line)}
+.card .body{padding:12px 14px 14px;display:grid;gap:8px;min-width:0}
+.line{display:grid;grid-template-columns:4.2em 1fr;gap:6px;align-items:baseline;min-width:0}
+.line span:last-child{font-family:var(--font-hand);font-size:1.12rem;line-height:1.25;overflow-wrap:anywhere}
+.line.end span:last-child{color:var(--berry)}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted);gap:8px;font-variant-numeric:tabular-nums}
+.drift{display:inline-flex;gap:2px;align-items:center}
+.drift i{width:7px;height:12px;border-radius:2px;background:var(--line);display:inline-block}
+.drift i.on{background:var(--berry)}
+.chip{display:inline-block;background:var(--berry-soft);color:var(--berry);border-radius:999px;padding:1px 9px;font-weight:700;font-size:.8rem}
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:20;background:var(--paper);display:grid;grid-template-rows:auto 1fr auto;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px))}
+.vhead{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.vhead .t{min-width:0}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:700}
+.btn.primary{background:var(--berry);border-color:var(--berry);color:#fff}
+.btn.picked{background:var(--gold);border-color:var(--gold);color:#1b1300}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stage{display:grid;place-items:center;min-height:0;padding:12px 0;gap:12px;grid-template-rows:1fr auto}
+.stage .frame{width:min(100%,calc((100dvh - 290px) * 1.755));max-width:100%;aspect-ratio:718/409;background:#fff;border-radius:16px;border:2px solid var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
+.stage .frame img{width:100%;height:100%;object-fit:contain}
+.bubble{font-family:var(--font-hand);font-weight:700;font-size:clamp(1.5rem,4.6vw,3.4rem);line-height:1.15;text-align:center;padding:6% 8%;color:#17302A;overflow-wrap:anywhere}
+.frame.text{background:var(--card)}
+.frame.text .bubble{color:var(--ink)}
+.frame.timeout::after{content:"time ran out";position:absolute;right:14px;bottom:10px;font:700 .75rem var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--berry)}
+.cap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
+.cap .who{font-weight:700}
+.controls{display:grid;gap:10px}
+.nav{display:flex;gap:10px;justify-content:center;align-items:center;font-variant-numeric:tabular-nums}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin}
+.strip button{flex:0 0 auto;width:74px;height:46px;border-radius:7px;border:2px solid var(--line);background:#fff;padding:0;overflow:hidden;display:grid;place-items:center}
+.strip button.txt{background:var(--card);font:700 .62rem/1.1 var(--font-body);padding:3px;color:var(--ink);overflow-wrap:anywhere}
+.strip button img{width:100%;height:100%;object-fit:contain}
+.strip button[aria-current="step"]{border-color:var(--berry);box-shadow:0 0 0 2px var(--berry)}
+.strip button.mine{border-style:dashed;border-color:var(--gold)}
+.summary{width:min(100%,900px);display:grid;gap:16px}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ends>div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.ends .q{font-family:var(--font-hand);font-weight:700;font-size:clamp(1.3rem,3.4vw,2.2rem);line-height:1.15;overflow-wrap:anywhere}
+.ends .last .q{color:var(--berry)}
+.votebar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* awards */
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:18px}
+.award{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.award .pick{font-size:.92rem}
+.rank{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.rank li{display:grid;grid-template-columns:2em 76px 1fr auto;gap:10px;align-items:center;min-width:0}
+.rank li.noimg{grid-template-columns:2em 1fr auto}
+.rank .n{font:800 1.2rem var(--font-display);color:var(--muted)}
+.rank li:first-child .n{color:var(--gold)}
+.rank img{width:76px;aspect-ratio:718/409;object-fit:contain;background:#fff;border-radius:6px;border:1px solid var(--line)}
+.rank .lbl{min-width:0;overflow-wrap:anywhere}
+.rank .lbl .h{font-family:var(--font-hand);font-weight:700;font-size:1.05rem;line-height:1.2}
+.rank .cnt{font-weight:800;font-variant-numeric:tabular-nums}
+.rank button{all:unset;cursor:pointer;display:contents}
+.statusbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+.section{margin-top:36px;display:grid;gap:12px}
+.timeouts{display:flex;flex-wrap:wrap;gap:10px}
+.timeouts button{font-family:var(--font-hand);font-weight:700;font-size:1.1rem;background:var(--card);border:1.5px dashed var(--berry);color:var(--ink);border-radius:12px;padding:6px 12px}
+.timeouts button::after{content:"…";color:var(--berry)}
+.driftlist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.driftlist li button{all:unset;cursor:pointer;display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:center;width:100%;padding:6px 8px;border-radius:8px}
+.driftlist li button:hover{background:var(--card)}
+.driftlist .se{font-family:var(--font-hand);font-size:1.05rem;min-width:0;overflow-wrap:anywhere}
+.driftlist .se b{color:var(--berry);font-weight:700}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;z-index:40;font-weight:600;max-width:calc(100% - 32px)}
+.note{font-size:.9rem;color:var(--muted)}
+@media (max-width:620px){.ends{grid-template-columns:1fr}.stage .frame{width:100%}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">T&amp;O end-of-year meeting · December 1, 2026</div>
+    <h1>What we <em>meant</em> to draw</h1>
+    <div class="stats" id="stats"></div>
+    <div class="cord" aria-hidden="true"></div>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab" href="#gallery" id="tab-gallery">Chains</a>
+      <a class="tab" href="#highlights" id="tab-awards">Highlights</a>
+    </nav>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vtitle"></div>
+<div id="toast" class="toast" hidden role="status"></div>
+
+<script>
+const CHAINS = [{"id":"c00","steps":[{"by":"Kyle","text":"Fish Christmas Party"},{"by":"MountainMan721","img":"img/a00-01.webp"},{"by":"Angela","text":"Fish Christmas party"},{"by":"Meghan B","img":"img/a00-03.webp"},{"by":"Neb","text":"Goldfish for Christmas"},{"by":"PineDough","img":"img/a00-05.webp"},{"by":"CoolLance","text":"Goldfish is present for Christmas"},{"by":"Mind Blown","img":"img/a00-07.webp"},{"by":"CoolNickname5025","text":"Prese"},{"by":"CoolNickname4622","img":"img/a00-09.webp"},{"by":"YoYoYo","img":"img/a00-10.webp"},{"by":"Butiken","text":"Christmas gift"},{"by":"SmoothOperator","img":"img/a00-12.webp"},{"by":"Doc Savage","img":"img/a00-13.webp"},{"by":"David","text":"Christmas present"}]},{"id":"c01","steps":[{"by":"The Winner!","text":"Ben’s shirt is a feast for the eyes."},{"by":"Doc Savage","img":"img/a01-01.webp"},{"by":"YoYoYo","text":"Hawaiian shirt"},{"by":"David","img":"img/a01-03.webp"},{"by":"Angela","text":"Pinaple shirt"},{"by":"Neb","img":"img/a01-05.webp"},{"by":"PineDough","text":"Pineapple shirt"},{"by":"CoolNickname5025","text":"Pineapple"},{"by":"MagicMarc","img":"img/a01-08.webp"},{"by":"MountainMan721","text":"Pineapple"},{"by":"SmoothOperator","img":"img/a01-10.webp"},{"by":"CoolNickname4622","text":"Mos"},{"by":"Ashton :)","img":"img/a01-12.webp"},{"by":"Butiken","text":"Christmas tree decoration"},{"by":"TheCosmicPanda","img":"img/a01-14.webp"},{"by":"Kyle","text":"Christmas ornament"},{"by":"Mind Blown","img":"img/a01-16.webp"}]},{"id":"c02","steps":[{"by":"Butiken","text":"A cat stealing a pizza"},{"by":"TheCosmicPanda","img":"img/a02-01.webp"},{"by":"CoolNickname8324","text":"Cat"},{"by":"Kyle","img":"img/a02-03.webp"},{"by":"YoYoYo","text":"Brown cat"},{"by":"Angela","img":"img/a02-05.webp"},{"by":"Neb","text":"Cat"},{"by":"MagicMarc","img":"img/a02-07.webp"},{"by":"MountainMan721","img":"img/a02-08.webp"},{"by":"Mind Blown","text":"It’s a cat"},{"by":"PineDough","img":"img/a02-10.webp"},{"by":"Doc Savage","text":"Pikachu Geisha"},{"by":"CoolNickname5025","text":"The cat"},{"by":"Ashton :)","img":"img/a02-13.webp"},{"by":"CoolNickname4622","text":"A sad cat"},{"by":"The Winner!","text":"An elderly cat"},{"by":"David","text":"Cat"}]},{"id":"c03","steps":[{"by":"CoolNickname4622","text":"Somewhere over the rainbow"},{"by":"SmoothOperator","img":"img/a03-01.webp"},{"by":"Colton","text":"Over the rainbow"},{"by":"YoYoYo","img":"img/a03-03.webp"},{"by":"Angela","text":"Somewhere over the rainbow"},{"by":"MountainMan721","img":"img/a03-05.webp"},{"by":"Mind Blown","text":"Somewhere over the rainbow"},{"by":"Doc Savage","img":"img/a03-07.webp"},{"by":"Neb","img":"img/a03-08.webp"},{"by":"TheCosmicPanda","text":"Singing over the rainbow"},{"by":"CoolNickname5025","img":"img/a03-10.webp"},{"by":"PineDough","text":"Somewhere over the rainbow"},{"by":"David","img":"img/a03-12.webp"},{"by":"Ashton :)","img":"img/a03-13.webp"},{"by":"Butiken","text":"A rainbow in green pasture"},{"by":"MagicMarc","img":"img/a03-15.webp"},{"by":"Kyle","text":"Watering the lawn"}]},{"id":"c04","steps":[{"by":"CoolLance","text":"Batman goes to bank"},{"by":"Ashton :)","img":"img/a04-01.webp"},{"by":"CoolNickname5025","text":"Ba"},{"by":"Butiken","img":"img/a04-03.webp"},{"by":"Colton","text":"Watergun"},{"by":"YoYoYo","text":"Cowboy with"},{"by":"Doc Savage","img":"img/a04-06.webp"},{"by":"Angela","img":"img/a04-07.webp"},{"by":"SmoothOperator","text":"A unmasked"},{"by":"Mind Blown","text":"Landon wearing a brown hat"},{"by":"David","img":"img/a04-10.webp"},{"by":"Neb","text":"Box on head"},{"by":"Kyle","img":"img/a04-12.webp"},{"by":"PineDough","text":"Present on head"},{"by":"CoolNickname4622","text":"Thinking about Christmas presents"},{"by":"MountainMan721","img":"img/a04-15.webp"},{"by":"The Winner!","text":"There is a lake in my yard full"}]},{"id":"c05","steps":[{"by":"PineDough","text":"Shrek breaking up at the airport"},{"by":"Meghan B","img":"img/a05-01.webp"},{"by":"CJ","text":"Monster love"},{"by":"CoolNickname4622","img":"img/a05-03.webp"},{"by":"CoolNickname5025","text":"Love birds (owls?)"},{"by":"Colton","img":"img/a05-05.webp"},{"by":"MagicMarc","text":"Two chics holding hands in love"},{"by":"SmoothOperator","img":"img/a05-07.webp"},{"by":"MountainMan721","text":"Love doves"},{"by":"YoYoYo","img":"img/a05-09.webp"},{"by":"Ashton :)","text":"Love birds"},{"by":"Mind Blown","img":"img/a05-11.webp"},{"by":"Kyle","img":"img/a05-12.webp"},{"by":"Angela","text":"Love birds"},{"by":"The Winner!","img":"img/a05-14.webp"},{"by":"Neb","text":"Love birds"},{"by":"David","img":"img/a05-16.webp"},{"by":"Doc Savage","img":"img/a05-17.webp"},{"by":"Butiken","text":"Two birds in love"}]},{"id":"c06","steps":[{"by":"Neb","text":"Bigfoot eating McDonald’s"},{"by":"David","img":"img/a06-01.webp"},{"by":"Mind Blown","text":"Lunch at McDonald’s"},{"by":"CoolLance","img":"img/a06-03.webp"},{"by":"CJ","text":"Mcdonalds"},{"by":"CoolNickname5025","img":"img/a06-05.webp"},{"by":"Colton","text":"McDonald’s"},{"by":"SmoothOperator","img":"img/a06-07.webp"},{"by":"MountainMan721","text":"McDonald’s"},{"by":"Doc Savage","text":"Macdonalds sign, home of the cheeseburger"},{"by":"MagicMarc","text":"M road sign"},{"by":"The Winner!","img":"img/a06-11.webp"},{"by":"YoYoYo","text":"Driving along a m sign"},{"by":"Butiken","img":"img/a06-13.webp"},{"by":"Angela","text":"A man in a bubble?"},{"by":"Kyle","img":"img/a06-15.webp"},{"by":"TheCosmicPanda","img":"img/a06-16.webp"},{"by":"CoolNickname4622","text":"Bubble boy"}]},{"id":"c07","steps":[{"by":"Angela","text":"Moon"},{"by":"Kyle","img":"img/a07-01.webp"},{"by":"NotSony","text":"Moon"},{"by":"PineDough","img":"img/a07-03.webp"},{"by":"Mind Blown","text":"Moon"},{"by":"CJ","img":"img/a07-05.webp"},{"by":"CoolNickname5025","text":"Star crossed"},{"by":"Ashton :)","img":"img/a07-07.webp"},{"by":"Doc Savage","text":"Sherrif Jesus, a star."},{"by":"TheCosmicPanda","text":"Jesus Christ, superstar"},{"by":"David","text":"Bethlehem Star"},{"by":"MagicMarc","img":"img/a07-11.webp"},{"by":"MountainMan721","text":"Manger scene"},{"by":"Butiken","img":"img/a07-13.webp"},{"by":"CoolNickname4622","img":"img/a07-14.webp"},{"by":"YoYoYo","text":"Manger"},{"by":"The Winner!","img":"img/a07-16.webp"},{"by":"Neb","text":"Manger"},{"by":"SmoothOperator","img":"img/a07-18.webp"}]},{"id":"c08","steps":[{"by":"YoYoYo","text":"Cow jumping over the moon"},{"by":"The Winner!","img":"img/a08-01.webp"},{"by":"Neb","img":"img/a08-02.webp"},{"by":"Mind Blown","img":"img/a08-03.webp"},{"by":"David","img":"img/a08-04.webp"},{"by":"CoolNickname5025","img":"img/a08-05.webp"},{"by":"Kyle","text":"An elephant eats a banana"},{"by":"MountainMan721","img":"img/a08-07.webp"},{"by":"Doc Savage","text":"An Elephant with Anorexia staring at a banana"},{"by":"CoolNickname4622","img":"img/a08-09.webp"},{"by":"Butiken","img":"img/a08-10.webp"},{"by":"Angela","text":"No idea"},{"by":"PineDough","text":"Banana for scale"}]},{"id":"c09","steps":[{"by":"CoolNickname8324","text":"Cool Lance, borderline freezing in an igloo"},{"by":"Butiken","img":"img/a09-01.webp"},{"by":"MountainMan721","text":"Glorious angel"},{"by":"Angela","img":"img/a09-03.webp"},{"by":"Mind Blown","text":"Angels"},{"by":"David","img":"img/a09-05.webp"},{"by":"SmoothOperator","text":"Angels we have heard on high"},{"by":"Kyle","img":"img/a09-07.webp"},{"by":"Ashton :)","text":"Angels we have heard on high"},{"by":"The Winner!","text":"There is music coming from those keyholes"},{"by":"Doc Savage","img":"img/a09-10.webp"},{"by":"TheCosmicPanda","text":"Musical key"},{"by":"PineDough","img":"img/a09-12.webp"},{"by":"Colton","text":"Music key"},{"by":"CoolNickname4622","img":"img/a09-14.webp"},{"by":"YoYoYo","text":"Musical note"},{"by":"Neb","text":"Sharp"}]},{"id":"c10","steps":[{"by":"Colton","text":"Santa has a flat tire"},{"by":"CoolNickname4622","img":"img/a10-01.webp"},{"by":"Doc Savage","text":"Sad santa on a train"},{"by":"YoYoYo","img":"img/a10-03.webp"},{"by":"MountainMan721","text":"Polar express"},{"by":"MagicMarc","img":"img/a10-05.webp"},{"by":"Kyle","img":"img/a10-06.webp"},{"by":"Mind Blown","img":"img/a10-07.webp"},{"by":"Butiken","text":"Express delivery"},{"by":"TheCosmicPanda","img":"img/a10-09.webp"},{"by":"SmoothOperator","text":"Amazon/package delivery"},{"by":"PineDough","img":"img/a10-11.webp"},{"by":"Neb","img":"img/a10-12.webp"},{"by":"David","img":"img/a10-13.webp"},{"by":"Angela","text":"A wagon and a building"}]},{"id":"c11","steps":[{"by":"CoolNickname5025","text":"Skating on the lake"},{"by":"CoolLance","img":"img/a11-01.webp"},{"by":"CoolNickname8324","img":"img/a11-02.webp"},{"by":"MountainMan721","img":"img/a11-03.webp"},{"by":"MagicMarc","text":"Ice skating on a pond"},{"by":"Butiken","img":"img/a11-05.webp"},{"by":"David","text":"Surfing on a rectangle"},{"by":"CoolNickname4622","text":"It’s swim time!"},{"by":"SmoothOperator","img":"img/a11-08.webp"},{"by":"Ashton :)","text":"Squiggly line"},{"by":"Neb","img":"img/a11-10.webp"},{"by":"Mind Blown","text":"Going higher"},{"by":"Angela","img":"img/a11-12.webp"},{"by":"PineDough","img":"img/a11-13.webp"},{"by":"Colton","text":"Up and to the right"},{"by":"Kyle","img":"img/a11-15.webp"},{"by":"YoYoYo","text":"Top right corner"}]},{"id":"c12","steps":[{"by":"CJ","text":"Apple of my eye"},{"by":"PineDough","img":"img/a12-01.webp"},{"by":"SmoothOperator","text":"Apple of my eye"},{"by":"Colton","img":"img/a12-03.webp"},{"by":"Doc Savage","img":"img/a12-04.webp"},{"by":"MountainMan721","text":"Apple of my eye"},{"by":"Butiken","img":"img/a12-06.webp"},{"by":"David","text":"Eyephone"},{"by":"CoolNickname4622","img":"img/a12-08.webp"},{"by":"Kyle","text":"iPhone"},{"by":"MagicMarc","img":"img/a12-10.webp"},{"by":"Ashton :)","img":"img/a12-11.webp"},{"by":"Angela","img":"img/a12-12.webp"},{"by":"YoYoYo","img":"img/a12-13.webp"},{"by":"Mind Blown","text":"Broken iPhone screen"},{"by":"Neb","img":"img/a12-15.webp"},{"by":"CoolNickname5025","text":"Dining room table"},{"by":"The Winner!","img":"img/a12-17.webp"}]},{"id":"c13","steps":[{"by":"Mind Blown","text":"Candy cane lane"},{"by":"Neb","img":"img/a13-01.webp"},{"by":"Ashton :)","text":"Candy cane lane"},{"by":"CoolNickname5025","img":"img/a13-03.webp"},{"by":"Doc Savage","text":"A river of hooks"},{"by":"CoolNickname4622","img":"img/a13-05.webp"},{"by":"Kyle","text":"Whitewater Rapids"},{"by":"CoolLance","img":"img/a13-07.webp"},{"by":"MountainMan721","img":"img/a13-08.webp"},{"by":"PineDough","text":"Joint"},{"by":"David","text":"White water rafting"},{"by":"YoYoYo","img":"img/a13-11.webp"},{"by":"MagicMarc","text":"Going down river rapids"},{"by":"Angela","img":"img/a13-13.webp"},{"by":"Butiken","img":"img/a13-14.webp"},{"by":"Colton","text":"Rowing a boat"}]},{"id":"c14","steps":[{"by":"NotSony","text":"Draw a Church Building"},{"by":"Angela","img":"img/a14-01.webp"},{"by":"CJ","img":"img/a14-02.webp"},{"by":"Ashton :)","text":"Cat"},{"by":"SmoothOperator","img":"img/a14-04.webp"},{"by":"CoolLance","img":"img/a14-05.webp"},{"by":"Butiken","text":"A cat eating"},{"by":"Doc Savage","img":"img/a14-07.webp"},{"by":"Neb","text":"Cat with a goatee angrily eati"},{"by":"David","img":"img/a14-09.webp"},{"by":"Kyle","text":"Goat with bad breath"},{"by":"MountainMan721","text":"Smelly cat"},{"by":"MagicMarc","text":"Old cat in pain"},{"by":"YoYoYo","img":"img/a14-13.webp"},{"by":"Mind Blown","text":"Angry cat"},{"by":"CoolNickname4622","img":"img/a14-15.webp"},{"by":"CoolNickname5025","text":"Angry cat"}]},{"id":"c15","steps":[{"by":"MagicMarc","text":"Making a pizza in the shower"},{"by":"YoYoYo","img":"img/a15-01.webp"},{"by":"David","text":"Eating pizza in the shower"},{"by":"Mind Blown","img":"img/a15-03.webp"},{"by":"Ashton :)","img":"img/a15-04.webp"},{"by":"PineDough","img":"img/a15-05.webp"},{"by":"Butiken","text":"Taking shower while eating a pizza"},{"by":"Neb","img":"img/a15-07.webp"},{"by":"CoolNickname4622","text":"Crying in the shower eating pizza"},{"by":"TheCosmicPanda","img":"img/a15-09.webp"},{"by":"Angela","text":"Taking a shower and eating pizza"},{"by":"Kyle","img":"img/a15-11.webp"},{"by":"The Winner!","text":"In the spotlight"},{"by":"Doc Savage","text":"Defend Pizza from all water"},{"by":"MountainMan721","text":"Cleaning your pizza"}]},{"id":"c16","steps":[{"by":"MountainMan721","text":"Dog retrieving a"},{"by":"CoolNickname8324","img":"img/a16-01.webp"},{"by":"Kyle","text":"Dog with a bone"},{"by":"NotSony","img":"img/a16-03.webp"},{"by":"Ashton :)","text":"Cannibal bunny"},{"by":"Neb","img":"img/a16-05.webp"},{"by":"CoolNickname4622","text":"Bad bunny"},{"by":"Angela","img":"img/a16-07.webp"},{"by":"SmoothOperator","img":"img/a16-08.webp"},{"by":"YoYoYo","text":"No rabits"},{"by":"The Winner!","img":"img/a16-10.webp"},{"by":"Butiken","text":"Rabbits not allowed"},{"by":"CoolNickname5025","img":"img/a16-12.webp"},{"by":"TheCosmicPanda","text":"No platypus allowed"},{"by":"Doc Savage","text":"Forbidden chef ducks"},{"by":"Colton","img":"img/a16-15.webp"},{"by":"MagicMarc","text":"No cooking ducks in the kitchen"},{"by":"PineDough","img":"img/a16-17.webp"},{"by":"Mind Blown","text":"Don’t cook a"}]},{"id":"c17","steps":[{"by":"Doc Savage","text":"A rocket in space"},{"by":"Colton","img":"img/a17-01.webp"},{"by":"Kyle","text":"Spaceship flying past Saturn"},{"by":"David","img":"img/a17-03.webp"},{"by":"Angela","img":"img/a17-04.webp"},{"by":"CoolLance","text":"Rocket to the moon"},{"by":"YoYoYo","img":"img/a17-06.webp"},{"by":"Ashton :)","img":"img/a17-07.webp"},{"by":"Butiken","img":"img/a17-08.webp"},{"by":"SmoothOperator","text":"InMoon"},{"by":"Mind Blown","img":"img/a17-10.webp"},{"by":"CoolNickname5025","img":"img/a17-11.webp"},{"by":"MountainMan721","text":"The moon"},{"by":"Neb","img":"img/a17-13.webp"}]},{"id":"c18","steps":[{"by":"TheCosmicPanda","text":"Televangelist hosting Thanksgiving"},{"by":"CoolNickname5025","img":"img/a18-01.webp"},{"by":"Butiken","text":"A man teaching a bible"},{"by":"MountainMan721","img":"img/a18-03.webp"},{"by":"Kyle","img":"img/a18-04.webp"},{"by":"David","text":"Spreading the Gospel"},{"by":"YoYoYo","img":"img/a18-06.webp"},{"by":"Neb","text":"He’s got the whole world in His hands"},{"by":"CoolNickname4622","img":"img/a18-08.webp"},{"by":"Mind Blown","img":"img/a18-09.webp"},{"by":"Ashton :)","text":"He holds the whole world in His hand"},{"by":"SmoothOperator","text":"He's got the whole world in his hands"},{"by":"Doc Savage","text":"Atlas's YoYo is the world"},{"by":"Angela","img":"img/a18-13.webp"},{"by":"MagicMarc","text":"Insta360 sticky camera mount"}]},{"id":"c19","steps":[{"by":"SmoothOperator","text":"Flowery ant yelling"},{"by":"CJ","img":"img/a19-01.webp"},{"by":"CoolNickname4622","text":"Silent night, starry night"},{"by":"Doc Savage","img":"img/a19-03.webp"},{"by":"Butiken","text":"People fishing in forest at night"},{"by":"Kyle","text":"The First Christmas"},{"by":"Neb","text":"Nativity scene"},{"by":"Angela","text":"The nativity in betlehem"},{"by":"David","img":"img/a19-08.webp"},{"by":"CoolNickname5025","text":"Jesus in the manger"},{"by":"PineDough","text":"Shepherds"},{"by":"MagicMarc","img":"img/a19-11.webp"},{"by":"Ashton :)","text":"Shepherd watching his sheep"},{"by":"Mind Blown","img":"img/a19-13.webp"},{"by":"TheCosmicPanda","text":"He leads me beside quiet waters"},{"by":"YoYoYo","img":"img/a19-15.webp"}]},{"id":"c20","steps":[{"by":"Ashton :)","text":"Lance dancing in the kitchen"},{"by":"Mind Blown","img":"img/a20-01.webp"},{"by":"CoolLance","text":"Man cooks dinner"},{"by":"CoolNickname4622","text":"It’s time for dinner!"},{"by":"Butiken","img":"img/a20-04.webp"},{"by":"Colton","img":"img/a20-05.webp"},{"by":"Angela","text":"Plate with utensils"},{"by":"CoolNickname5025","img":"img/a20-07.webp"},{"by":"YoYoYo","text":"Setting the table"},{"by":"Kyle","img":"img/a20-09.webp"},{"by":"PineDough","img":"img/a20-10.webp"},{"by":"Neb","text":"Setting the table"},{"by":"MagicMarc","img":"img/a20-12.webp"},{"by":"David","text":"Jesus flipping the table"},{"by":"MountainMan721","img":"img/a20-14.webp"},{"by":"Doc Savage","text":"No graven images"}]},{"id":"c21","steps":[{"by":"Meghan B","text":"iPhone user mogging android user"},{"by":"NotSony","img":"img/a21-01.webp"},{"by":"PineDough","text":"Coffee d"},{"by":"SmoothOperator","img":"img/a21-03.webp"},{"by":"CoolLance","text":"Drinks Dunkin’ Donuts coffee"},{"by":"CoolNickname4622","img":"img/a21-05.webp"},{"by":"Butiken","text":"Coffee time lets drink"},{"by":"CoolNickname5025","img":"img/a21-07.webp"},{"by":"YoYoYo","text":"Enjoying a hot cup of joe"},{"by":"The Winner!","img":"img/a21-09.webp"},{"by":"Mind Blown","text":"Coffee is my favorite"},{"by":"Neb","img":"img/a21-11.webp"},{"by":"Angela","text":"Latte art"},{"by":"MountainMan721","img":"img/a21-13.webp"},{"by":"Kyle","text":"Ball of yarn"},{"by":"Doc Savage","img":"img/a21-15.webp"},{"by":"David","text":"Knitting"},{"by":"MagicMarc","img":"img/a21-17.webp"},{"by":"Ashton :)","text":"Knitting from a ball of yarn"},{"by":"Colton","img":"img/a21-19.webp"},{"by":"TheCosmicPanda","text":"Knitting a blanket"}]},{"id":"c22","steps":[{"by":"David","text":"Fly me to the moon"},{"by":"MagicMarc","img":"img/a22-01.webp"},{"by":"Neb","text":"Fly me to the moon"},{"by":"Ashton :)","img":"img/a22-03.webp"},{"by":"PineDough","text":"Moon so"},{"by":"CoolLance","img":"img/a22-05.webp"},{"by":"CoolNickname4622","text":"It’s a full moon!"},{"by":"Mind Blown","img":"img/a22-07.webp"},{"by":"Colton","text":"Planet in space"},{"by":"Butiken","img":"img/a22-09.webp"},{"by":"Angela","img":"img/a22-10.webp"},{"by":"YoYoYo","text":"Saturn"},{"by":"Doc Savage","img":"img/a22-12.webp"},{"by":"The Winner!","text":"The second large strategic planet in our solar system"},{"by":"TheCosmicPanda","img":"img/a22-14.webp"},{"by":"Kyle","text":"Saturn with one of it's moons"},{"by":"MountainMan721","img":"img/a22-16.webp"},{"by":"CoolNickname5025","img":"img/a22-17.webp"},{"by":"SmoothOperator","text":"Saturn"}]}];
+// Claude's rough judgment: 1 = stayed on track, 10 = unrecognizable
+const DRIFT = {c00:4,c01:8,c02:2,c03:6,c04:9,c05:5,c06:8,c07:7,c08:8,c09:9,c10:6,c11:9,c12:8,c13:7,c14:9,c15:3,c16:6,c17:2,c18:10,c19:7,c20:9,c21:9,c22:4};
+// guesses that were cut off mid-sentence when the timer ran out
+const TIMEOUTS = new Set(["c00-8","c04-2","c04-5","c04-8","c04-16","c01-11","c21-2","c22-4","c16-0","c16-18","c14-8"]);
+
+const byId = Object.fromEntries(CHAINS.map((c,i)=>[c.id,{...c,n:i+1}]));
+const firstText = c => c.steps.find(s=>s.text);
+const lastText = c => [...c.steps].reverse().find(s=>s.text);
+const firstImg = c => c.steps.find(s=>s.img);
+const players = [...new Set(CHAINS.flatMap(c=>c.steps.map(s=>s.by)))].sort((a,b)=>a.localeCompare(b));
+function stepRef(key){ const [cid,i]=key.split("-"); const c=byId[cid]; return c&&{chain:c,i:+i,step:c.steps[+i]}; }
+
+function h(tag, attrs={}, ...kids){
+  const el=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(v==null||v===false) continue;
+    if(k==="class") el.className=v; else if(k.startsWith("on")) el.addEventListener(k.slice(2),v);
+    else if(k==="text") el.textContent=v; else el.setAttribute(k,v===true?"":v);
+  }
+  for(const kid of kids.flat()){ if(kid==null||kid===false) continue; el.append(kid instanceof Node?kid:document.createTextNode(String(kid))); }
+  return el;
+}
+function driftMeter(v){ return h("span",{class:"drift",title:`Drift ${v} of 10`,"aria-label":`Drift ${v} of 10`},...Array.from({length:10},(_,i)=>h("i",{class:i<v?"on":""}))); }
+
+// ---------- state ----------
+const ui = { player:"", sort:"order", step:0 };
+let lsOk=true; try{ ui.player=localStorage.getItem("gp-player")||""; ui.sort=localStorage.getItem("gp-sort")||"order"; }catch(e){ lsOk=false; }
+function remember(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,2600); }
+
+// ---------- routing ----------
+function route(){
+  const hsh=location.hash.slice(1);
+  const m=/^chain-(\d\d)$/.exec(hsh);
+  const view = m ? (document.body.dataset.view||"gallery") : (hsh==="highlights"?"awards":"gallery");
+  if(!m) document.body.dataset.view=view;
+  document.getElementById("tab-gallery").toggleAttribute("aria-current",view==="gallery"); if(view==="gallery") document.getElementById("tab-gallery").setAttribute("aria-current","page");
+  document.getElementById("tab-awards").toggleAttribute("aria-current",view==="awards"); if(view==="awards") document.getElementById("tab-awards").setAttribute("aria-current","page");
+  renderMain(view);
+  const cid = m ? "c"+m[1] : null;
+  if(cid && byId[cid]){ if(viewer.cid!==cid){ viewer.cid=cid; ui.step=0; } renderViewer(); }
+  else closeViewerDom();
+}
+window.addEventListener("hashchange",route);
+
+// ---------- gallery ----------
+function renderStats(){
+  const draws=CHAINS.reduce((n,c)=>n+c.steps.filter(s=>s.img).length,0);
+  const lines=CHAINS.reduce((n,c)=>n+c.steps.filter(s=>s.text).length,0);
+  const el=document.getElementById("stats"); el.replaceChildren(
+    h("span",{},h("b",{},CHAINS.length)," chains"), h("span",{},h("b",{},draws)," drawings"),
+    h("span",{},h("b",{},lines)," prompts & guesses"), h("span",{},h("b",{},players.length)," players"));
+}
+function renderMain(view){
+  const main=document.getElementById("main");
+  main.replaceChildren(view==="awards"?awardsView():galleryView());
+}
+function galleryView(){
+  const frag=h("section",{"aria-label":"Chains"});
+  const psel=h("select",{id:"player",onchange:e=>{ui.player=e.target.value;remember("gp-player",ui.player);renderMain("gallery");}},
+    h("option",{value:""},"Everyone"), ...players.map(p=>h("option",{value:p,selected:p===ui.player},p)));
+  const ssel=h("select",{id:"sort",onchange:e=>{ui.sort=e.target.value;remember("gp-sort",ui.sort);renderMain("gallery");}},
+    h("option",{value:"order",selected:ui.sort==="order"},"Game order"),
+    h("option",{value:"drift",selected:ui.sort==="drift"},"Most derailed first"),
+    h("option",{value:"steady",selected:ui.sort==="steady"},"Most faithful first"));
+  frag.append(h("div",{class:"toolbar"},
+    h("label",{class:"ctl",for:"player"},"Highlight player",psel),
+    h("label",{class:"ctl",for:"sort"},"Sort",ssel),
+    h("span",{class:"note"},"Click a chain to step through it. Arrow keys work while presenting.")));
+  let list=CHAINS.map(c=>byId[c.id]);
+  if(ui.sort==="drift") list.sort((a,b)=>DRIFT[b.id]-DRIFT[a.id]||a.n-b.n);
+  if(ui.sort==="steady") list.sort((a,b)=>DRIFT[a.id]-DRIFT[b.id]||a.n-b.n);
+  const grid=h("div",{class:"grid"});
+  for(const c of list){
+    const mine = ui.player ? c.steps.filter(s=>s.by===ui.player).length : 0;
+    const fi=firstImg(c), ft=firstText(c), lt=lastText(c);
+    grid.append(h("a",{class:"card"+(ui.player&&!mine?" dim":""),href:`#chain-${c.id.slice(1)}`,style:"color:inherit;text-decoration:none","aria-label":`Chain ${c.n}: ${ft.text}`},
+      fi?h("img",{class:"thumb",src:fi.img,alt:`First drawing, by ${fi.by}`,loading:"lazy"}):h("div",{class:"thumb"}),
+      h("div",{class:"body"},
+        h("div",{class:"line"},h("span",{class:"eyebrow"},"Started"),h("span",{},ft.text)),
+        h("div",{class:"line end"},h("span",{class:"eyebrow"},"Ended"),h("span",{},lt.text)),
+        h("div",{class:"cardfoot"},
+          h("span",{},`#${c.n} · ${c.steps.length} steps`, mine?" ":"", mine?h("span",{class:"chip"},`${ui.player} ×${mine}`):null),
+          driftMeter(DRIFT[c.id])))));
+  }
+  frag.append(grid);
+  return frag;
+}
+
+// ---------- viewer ----------
+const viewer = { cid:null };
+const vEl = document.getElementById("viewer");
+function closeViewerDom(){ if(!vEl.hidden){ vEl.hidden=true; document.body.style.overflow=""; } viewer.cid=null; }
+function closeViewer(){ location.hash = document.body.dataset.view==="awards" ? "highlights" : "gallery"; }
+function go(i){ const c=byId[viewer.cid]; ui.step=Math.max(0,Math.min(c.steps.length,i)); renderViewer(); }
+document.addEventListener("keydown",e=>{
+  if(vEl.hidden) return;
+  if(e.key==="ArrowRight"||e.key===" "){ e.preventDefault(); go(ui.step+1); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); go(ui.step-1); }
+  else if(e.key==="Escape"){ closeViewer(); }
+});
+function renderViewer(){
+  const c=byId[viewer.cid]; const n=c.steps.length; const i=ui.step;
+  const wasHidden=vEl.hidden; vEl.hidden=false; document.body.style.overflow="hidden";
+  const head=h("div",{class:"vhead"},
+    h("div",{class:"t"},h("div",{class:"eyebrow"},`Chain ${c.n} of ${CHAINS.length}`),h("h2",{id:"vtitle"},firstText(c).text)),
+    h("button",{class:"btn",onclick:closeViewer},"Close"));
+  let stage;
+  if(i<n){
+    const s=c.steps[i]; const key=`${c.id}-${i}`;
+    const frame = s.img
+      ? h("div",{class:"frame"},h("img",{src:s.img,alt:`Drawing by ${s.by}`}))
+      : h("div",{class:"frame text"+(TIMEOUTS.has(key)?" timeout":"")},h("div",{class:"bubble"},s.text));
+    const role = s.img ? "Drawn by" : (i===0 ? "Prompt by" : "Guessed by");
+    stage=h("div",{class:"stage"},frame,
+      h("div",{class:"cap"},
+        h("span",{},role," ",h("span",{class:"who"},s.by))));
+  } else {
+    const ft=firstText(c), lt=lastText(c);
+    stage=h("div",{class:"stage"},h("div",{class:"summary"},
+      h("div",{class:"ends"},
+        h("div",{},h("div",{class:"eyebrow"},`It started as · ${ft.by}`),h("div",{class:"q"},ft.text)),
+        h("div",{class:"last"},h("div",{class:"eyebrow"},`It ended as · ${lt.by}`),h("div",{class:"q"},lt.text))),
+      h("div",{class:"cap"},h("span",{class:"muted"},"Drift"),driftMeter(DRIFT[c.id]),h("span",{class:"muted"},`${DRIFT[c.id]}/10`))),h("span"));
+  }
+  const strip=h("div",{class:"strip",role:"list","aria-label":"Steps"},
+    ...c.steps.map((s,j)=>h("button",{role:"listitem",class:(s.img?"":"txt")+(ui.player&&s.by===ui.player?" mine":""),
+      "aria-current":j===i?"step":null,"aria-label":`Step ${j+1}: ${s.img?"drawing":s.text} by ${s.by}`,onclick:()=>go(j)},
+      s.img?h("img",{src:s.img,alt:""}):s.text)),
+    h("button",{role:"listitem",class:"txt","aria-current":i===n?"step":null,"aria-label":"Start versus end",onclick:()=>go(n)},"Start vs end"));
+  const nextChain = CHAINS[c.n] ? `#chain-${CHAINS[c.n].id.slice(1)}` : null;
+  const nav=h("div",{class:"nav"},
+    h("button",{class:"btn",disabled:i===0,onclick:()=>go(i-1)},"← Back"),
+    h("span",{class:"muted"}, i<n?`Step ${i+1} of ${n}`:"Start vs end"),
+    i<n ? h("button",{class:"btn primary",onclick:()=>go(i+1)}, i===n-1?"Reveal ending →":"Next →")
+        : (nextChain ? h("a",{class:"btn primary",href:nextChain,style:"text-decoration:none"},"Next chain →") : h("button",{class:"btn",onclick:closeViewer},"Done")));
+  vEl.replaceChildren(head,stage,h("div",{class:"controls"},nav,strip));
+  const cur=strip.querySelector('[aria-current="step"]'); if(cur) cur.scrollIntoView({block:"nearest",inline:"center"});
+  if(wasHidden) vEl.querySelector(".btn.primary,.btn")?.focus({preventScroll:true});
+}
+
+// ---------- awards ----------
+function entryNode(kind,key){
+  if(kind==="chain"){ const c=byId[key]; if(!c) return null;
+    return {href:`#chain-${key.slice(1)}`,img:null,head:`${firstText(c).text} → ${lastText(c).text}`,sub:`Chain ${c.n}`}; }
+  const r=stepRef(key); if(!r||!r.step) return null;
+  return {href:`#chain-${r.chain.id.slice(1)}`,step:r.i,img:r.step.img||null,head:r.step.text||null,sub:`by ${r.step.by} · chain ${r.chain.n}`};
+}
+function openEntry(e){ return ev=>{ ev.preventDefault(); if(e.step!=null){ viewer.cid=e.href.slice(7).replace(/^/,"c"); ui.step=e.step; history.pushState(null,"",e.href); route(); } else location.hash=e.href.slice(1); }; }
+function awardsView(){
+  const sec=h("section",{"aria-label":"Highlights"});
+  sec.append(h("div",{class:"section",style:"margin-top:0"},
+    h("h2",{},"The timer won"),
+    h("p",{class:"muted",style:"margin:0"},"Guesses that were still being typed when time ran out."),
+    h("div",{class:"timeouts"},...[...TIMEOUTS].map(k=>{ const e=entryNode("text",k); const r=stepRef(k);
+      return h("button",{title:`${r.step.by}, chain ${r.chain.n}`,onclick:openEntry(e)},r.step.text); }))));
+  // drift ranking
+  const ranked=CHAINS.map(c=>byId[c.id]).sort((a,b)=>DRIFT[b.id]-DRIFT[a.id]||a.n-b.n);
+  sec.append(h("div",{class:"section"},
+    h("h2",{},"Drift ranking"),
+    h("p",{class:"muted",style:"margin:0"},"How far each chain wandered, from 1 (stayed on track) to 10 (unrecognizable). These scores are a rough judgment call, not team votes."),
+    h("ol",{class:"driftlist"},...ranked.map((c,idx)=>h("li",{},h("button",{onclick:()=>{location.hash=`chain-${c.id.slice(1)}`;}},
+      h("span",{class:"muted",style:"font-variant-numeric:tabular-nums"},idx+1),
+      h("span",{class:"se"},firstText(c).text," → ",h("b",{},lastText(c).text)),
+      driftMeter(DRIFT[c.id])))))));
+  return sec;
+}
+
+renderStats();
+route();
+</script>
+</body>
+</html>
